@@ -309,7 +309,7 @@ const INITIAL_DATA = {
       issuer: 'Simplilearn SkillUP',
       date: 'Feb 27, 2026',
       credentialId: 'Code: 9897851',
-      image: '',
+      image: './images/cert-simplilearn-data-analytics.png',
     },
     {
       id: 'infnova',
@@ -317,7 +317,7 @@ const INITIAL_DATA = {
       issuer: 'INFNOVA Technologies & Orange Digital Center Liberia',
       date: 'Mar 16–18, 2026',
       credentialId: 'Certificate of Completion',
-      image: '',
+      image: './images/cert-infnova-python-analytics.png',
     },
     {
       id: 'cert-coding-samurai',
@@ -325,7 +325,7 @@ const INITIAL_DATA = {
       issuer: 'Coding Samurai (MSME)',
       date: 'Nov 15, 2025',
       credentialId: 'CID: CSIP8664',
-      image: '',
+      image: './images/cert-coding-samurai-internship.png',
     },
     {
       id: 'cert-devtech',
@@ -333,7 +333,7 @@ const INITIAL_DATA = {
       issuer: 'DevTech',
       date: 'Nov 8, 2025',
       credentialId: 'QR Verified',
-      image: '',
+      image: './images/cert-devtech-internship.png',
     },
     {
       id: 'hackerrank',
@@ -341,7 +341,7 @@ const INITIAL_DATA = {
       issuer: 'HackerRank',
       date: 'Mar 27, 2025',
       credentialId: 'ID: A829C84D50E7',
-      image: '',
+      image: './images/cert-hackerrank-problem-solving.png',
     },
     {
       id: 'udacity',
@@ -349,7 +349,7 @@ const INITIAL_DATA = {
       issuer: 'Udacity',
       date: 'Oct 29, 2024',
       credentialId: 'ID: 65a91e72-76cb-11ef-919e-87624a991ed3',
-      image: '',
+      image: './images/cert-udacity-data-analysis.png',
     },
   ],
 };
