@@ -35,15 +35,15 @@ const INITIAL_DATA = {
     brand: 'Daniel Mekuriaw',
     name: 'Daniel Mekuriaw',
     greeting: 'ሰላም / Selam — Welcome',
-    availability: 'Open to Remote Data Analyst Internships',
+    availability: 'Open to Data Analysis Jobs',
     headline: 'Daniel Mekuriaw — Data Analyst & Statistics Student',
     subheadline:
       'Statistics undergraduate at Addis Ababa University with 2 data internships and 8 end-to-end projects across SQL, Python, R, Power BI, and Excel. Turning 100K+ records into clear, decision-ready insights.',
     email: 'danielmekuriaw72@gmail.com',
     phone: '+251 988 088 293',
     location: 'Addis Ababa, Ethiopia',
-    linkedinUrl: '#linkedin',
-    githubUrl: '#github',
+    linkedinUrl: 'https://www.linkedin.com/in/daniel-mekuriaw-103714314/',
+    githubUrl: 'https://github.com/Danielmeku',
     avatar: './images/daniel-portrait.jpg',
     bio: 'I am a Statistics undergraduate at Addis Ababa University (expected mid-2027) focused on turning messy real-world datasets into clear, actionable insights. Across two data internships and eight end-to-end projects, I have worked with SQL, Python, R, Power BI, and Excel on datasets spanning 100K+ records—covering revenue drivers, customer segmentation, statistical modeling, and interactive dashboards. Remote-ready: I work in GitHub, document projects clearly in READMEs, and communicate findings in writing.',
     education: {
