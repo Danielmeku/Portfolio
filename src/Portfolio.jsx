@@ -118,7 +118,7 @@ const PORTFOLIO_DATA = {
     {
       id: 'autostat-analyzer',
       featured: false,
-      title: 'AutoStat Analyzer',
+      title: 'AutoStat Analyzer(Coming Soon)',
       category: 'Statistical Workspace',
       year: '2026',
       tech: ['Python', 'Streamlit', 'Statsmodels', 'scikit-learn', 'Plotly', 'ReportLab'],
@@ -1048,7 +1048,7 @@ export default function App() {
                 Let’s turn data into decisions.
               </h2>
               <p className="text-sm sm:text-base text-[#F9F7F2]/70 leading-relaxed">
-                Seeking a remote Data Analyst internship. Feel free to reach out
+                Seeking Remote/Onsite Data Analysis job. Feel free to reach out
                 for opportunities, collaborations, or project feedback.
               </p>
             </div>
