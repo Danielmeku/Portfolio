@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ArrowUpRight,
   Award,
@@ -6,36 +6,26 @@ import {
   Briefcase,
   Check,
   Copy,
-  Download,
-  Edit3,
   ExternalLink,
-  Eye,
   Globe,
   GraduationCap,
-  Image as ImageIcon,
-  Link as LinkIcon,
   Mail,
   MapPin,
   Phone,
-  RotateCcw,
   ShieldCheck,
-  Sparkles,
-  Upload,
   X,
 } from 'lucide-react';
 
 // ============================================================================
-// DEFAULT PORTFOLIO DATA FOR DANIEL MEKURIAW
-// Safe placeholders (#linkedin, #github) are used by default so you can paste
-// your real links in Edit Mode, and relative ./images/... paths are wired in
-// with graceful fallbacks and live Replace Image upload support.
+// PORTFOLIO DATA FOR DANIEL MEKURIAW (EDIT MODE REMOVED)
+// Place matching .jpg assets inside public/images/ for GitHub Pages.
 // ============================================================================
-const INITIAL_DATA = {
+const PORTFOLIO_DATA = {
   profile: {
     brand: 'Daniel Mekuriaw',
     name: 'Daniel Mekuriaw',
     greeting: 'ሰላም / Selam — Welcome',
-    availability: 'Open to Data Analysis Jobs',
+    availability: 'Open to Remote Data Analyst Internships',
     headline: 'Daniel Mekuriaw — Data Analyst & Statistics Student',
     subheadline:
       'Statistics undergraduate at Addis Ababa University with 2 data internships and 8 end-to-end projects across SQL, Python, R, Power BI, and Excel. Turning 100K+ records into clear, decision-ready insights.',
@@ -157,7 +147,7 @@ const INITIAL_DATA = {
       metrics: ['630 respondents', '29.87 avg age', '4.27/10 salary satisfaction'],
       description:
         'Dashboard of 630 respondents (avg age 29.87). Data Scientists earn the highest average salary, Python is the favorite language (400+ votes), and salary satisfaction (4.27/10) trails work-life balance (5.74/10).',
-      image: './images/powerbi-survey.png',
+      image: './images/powerbi-survey.jpg',
       accent: 'from-[#1E5631] via-[#1A1D20] to-[#23272B]',
       role: 'BI Analyst',
       timeline: 'Portfolio Project',
@@ -223,7 +213,7 @@ const INITIAL_DATA = {
       metrics: ['4,000 properties', '16 variables', 'Skewness ~19.6'],
       description:
         "Modeled 4,000 properties (16 variables) with extreme skewness (~19.6), applying Box-Cox transformation, Cook's distance, Breusch-Pagan, White, Shapiro-Wilk, VIF checks, and weighted least squares.",
-      image: './images/r-residuals.png',
+      image: './images/r-residuals.jpg',
       accent: 'from-[#3D2B1F] via-[#1A1D20] to-[#5E3A1C]',
       role: 'Statistical Modeler',
       timeline: 'Portfolio Project',
@@ -354,11 +344,6 @@ const INITIAL_DATA = {
   ],
 };
 
-const STORAGE_KEY = 'daniel_mekuriaw_portfolio_ethiopian_v3';
-
-// ============================================================================
-// SUBTLE TRADITIONAL ETHIOPIAN TIBEB GEOMETRIC BORDER COMPONENT
-// ============================================================================
 function TibebBorder({ height = 6, className = '', opacity = 1 }) {
   const patternId = React.useId().replace(/:/g, '');
   return (
@@ -392,9 +377,6 @@ function TibebBorder({ height = 6, className = '', opacity = 1 }) {
   );
 }
 
-// ============================================================================
-// BILINGUAL SECTION HEADER COMPONENT
-// ============================================================================
 function BilingualHeading({ title, amharic, subtitle, rightContent }) {
   return (
     <div className="flex items-end justify-between gap-4 mb-10">
@@ -417,225 +399,7 @@ function BilingualHeading({ title, amharic, subtitle, rightContent }) {
   );
 }
 
-// ============================================================================
-// INLINE EDITABLE TEXT COMPONENT
-// ============================================================================
-function EditableText({
-  value,
-  onChange,
-  editMode,
-  className = '',
-  multiline = false,
-  placeholder = 'Click to edit...',
-}) {
-  if (!editMode) {
-    return <span className={className}>{value}</span>;
-  }
-
-  const sharedClasses = `${className} bg-white/95 text-[#1A1D20] border border-dashed border-[#D99B26] rounded-md px-2 py-0.5 focus:outline-none focus:border-[#1E5631] focus:ring-2 focus:ring-[#1E5631]/15 transition w-full`;
-
-  if (multiline) {
-    return (
-      <textarea
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        rows={3}
-        className={`${sharedClasses} resize-y`}
-        onClick={(e) => e.stopPropagation()}
-      />
-    );
-  }
-
-  return (
-    <input
-      type="text"
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      placeholder={placeholder}
-      className={sharedClasses}
-      onClick={(e) => e.stopPropagation()}
-    />
-  );
-}
-
-// ============================================================================
-// IMAGE REPLACEMENT MODAL
-// ============================================================================
-function ImageReplaceModal({ target, onClose, onSave }) {
-  const [urlInput, setUrlInput] = useState(target?.currentSrc || '');
-  const [previewSrc, setPreviewSrc] = useState(target?.currentSrc || '');
-  const [error, setError] = useState('');
-  const fileInputRef = useRef(null);
-
-  useEffect(() => {
-    setUrlInput(target?.currentSrc || '');
-    setPreviewSrc(target?.currentSrc || '');
-    setError('');
-  }, [target]);
-
-  if (!target) return null;
-
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      setError('Please select a valid image file (PNG, JPG, WebP, SVG, GIF).');
-      return;
-    }
-    setError('');
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const result = event.target?.result;
-      if (typeof result === 'string') {
-        setPreviewSrc(result);
-        setUrlInput('');
-      }
-    };
-    reader.onerror = () => {
-      setError('Could not read the selected file. Please try another image.');
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const handleApplyUrl = () => {
-    const trimmed = urlInput.trim();
-    if (!trimmed) return;
-    setError('');
-    setPreviewSrc(trimmed);
-  };
-
-  const handleConfirm = () => {
-    if (!previewSrc) {
-      setError('Please upload an image or enter a valid URL.');
-      return;
-    }
-    onSave(previewSrc);
-    onClose();
-  };
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-lg rounded-2xl bg-white border border-[#1A1D20]/15 shadow-2xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#1A1D20]/10">
-          <div>
-            <h3 className="text-base font-semibold text-[#1A1D20]">
-              Replace Image
-            </h3>
-            <p className="text-xs text-[#1A1D20]/60 mt-0.5">{target.label}</p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-2 rounded-full text-[#1A1D20]/60 hover:text-[#1A1D20] hover:bg-[#F9F7F2] transition"
-            aria-label="Close modal"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="p-6 space-y-5">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#F9F7F2] border border-[#1A1D20]/10">
-            {previewSrc ? (
-              <img
-                src={previewSrc}
-                alt="Preview"
-                className="w-full h-full object-cover"
-                onError={() =>
-                  setError('Unable to load image from that URL or local path.')
-                }
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center text-[#1A1D20]/40 text-sm">
-                No image selected
-              </div>
-            )}
-          </div>
-
-          <div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleFileChange}
-              className="hidden"
-            />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="w-full flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#D99B26] bg-[#F9F7F2] hover:bg-[#D99B26]/10 px-4 py-3 text-sm font-medium text-[#1A1D20] transition"
-            >
-              <Upload className="w-4 h-4 text-[#1E5631]" />
-              Upload from your computer
-            </button>
-          </div>
-
-          <div className="relative flex items-center">
-            <div className="flex-grow border-t border-[#1A1D20]/10" />
-            <span className="mx-3 text-[11px] uppercase tracking-wider text-[#1A1D20]/45">
-              or paste URL / path
-            </span>
-            <div className="flex-grow border-t border-[#1A1D20]/10" />
-          </div>
-
-          <div className="flex gap-2">
-            <div className="relative flex-1">
-              <LinkIcon className="w-4 h-4 text-[#1A1D20]/40 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={urlInput}
-                onChange={(e) => setUrlInput(e.target.value)}
-                placeholder="./images/your-image.png or https://..."
-                className="w-full rounded-xl border border-[#1A1D20]/15 bg-white pl-9 pr-3 py-2.5 text-sm text-[#1A1D20] focus:outline-none focus:border-[#1E5631] transition"
-              />
-            </div>
-            <button
-              type="button"
-              onClick={handleApplyUrl}
-              className="px-4 py-2.5 rounded-xl bg-[#F9F7F2] hover:bg-[#1A1D20]/10 text-sm font-medium text-[#1A1D20] transition"
-            >
-              Preview
-            </button>
-          </div>
-
-          {error && (
-            <p className="text-xs text-[#B83A2D] bg-[#B83A2D]/8 border border-[#B83A2D]/20 rounded-lg px-3 py-2">
-              {error}
-            </p>
-          )}
-        </div>
-
-        <div className="flex items-center justify-end gap-2 px-6 py-4 bg-[#F9F7F2] border-t border-[#1A1D20]/10">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2 rounded-xl text-sm font-medium text-[#1A1D20]/65 hover:text-[#1A1D20] transition"
-          >
-            Cancel
-          </button>
-          <button
-            type="button"
-            onClick={handleConfirm}
-            className="px-5 py-2 rounded-xl bg-[#1E5631] hover:bg-[#164225] text-sm font-medium text-[#F9F7F2] transition"
-          >
-            Save Image
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ============================================================================
-// PROJECT VISUAL FALLBACK (Clean editorial placeholder with Tibeb accent)
-// ============================================================================
-function ProjectCover({ project }) {
+function ProjectCover({ project, lazy = true }) {
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
@@ -647,6 +411,8 @@ function ProjectCover({ project }) {
       <img
         src={project.image}
         alt={project.title}
+        loading={lazy ? 'lazy' : 'eager'}
+        decoding="async"
         onError={() => setImgError(true)}
         className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       />
@@ -685,9 +451,6 @@ function ProjectCover({ project }) {
   );
 }
 
-// ============================================================================
-// PORTRAIT IMAGE WITH GRACEFUL MONOGRAM FALLBACK
-// ============================================================================
 function PortraitFrame({ src, name }) {
   const [imgError, setImgError] = useState(false);
 
@@ -700,8 +463,10 @@ function PortraitFrame({ src, name }) {
       <img
         src={src}
         alt={name}
+        loading="eager"
+        decoding="async"
         onError={() => setImgError(true)}
-        className="w-full h-full object-cover"
+        className="w-full h-full object-cover object-top"
       />
     );
   }
@@ -723,10 +488,53 @@ function PortraitFrame({ src, name }) {
   );
 }
 
-// ============================================================================
-// CASE STUDY MODAL
-// ============================================================================
-function CaseStudyModal({ project, onClose, editMode, onOpenImageEditor }) {
+function CertificateCard({ cert }) {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <div className="group rounded-2xl bg-white border border-[#1A1D20]/10 hover:border-[#D99B26] overflow-hidden flex flex-col transition shadow-[0_1px_3px_rgba(26,29,32,0.03)]">
+      <div className="relative aspect-[16/10] w-full bg-[#F9F7F2] border-b border-[#1A1D20]/10 flex items-center justify-center overflow-hidden">
+        {cert.image && !imgError ? (
+          <img
+            src={cert.image}
+            alt={cert.title}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImgError(true)}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="flex flex-col items-center gap-2 text-[#1A1D20]/35">
+            <Award className="w-8 h-8 stroke-[1.5] text-[#D99B26]" />
+            <span className="text-[11px] font-medium">Certificate Preview</span>
+          </div>
+        )}
+      </div>
+
+      <div className="p-5 flex flex-col flex-1 justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E5631] bg-[#1E5631]/10 border border-[#1E5631]/20 px-2.5 py-0.5 rounded-full">
+            <ShieldCheck className="w-3 h-3" />
+            Verified
+          </div>
+          <h3 className="text-sm font-semibold text-[#1A1D20] leading-snug">
+            {cert.title}
+          </h3>
+          <p className="text-xs text-[#1A1D20]/65">{cert.issuer}</p>
+        </div>
+
+        <div className="pt-3 border-t border-[#1A1D20]/8 flex flex-col gap-0.5 text-[11px] text-[#1A1D20]/60">
+          <span className="font-semibold text-[#1A1D20]">{cert.date}</span>
+          <span className="truncate" title={cert.credentialId}>
+            {cert.credentialId}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CaseStudyModal({ project, onClose }) {
   if (!project) return null;
 
   return (
@@ -764,25 +572,8 @@ function CaseStudyModal({ project, onClose, editMode, onOpenImageEditor }) {
             </p>
           </div>
 
-          <div className="relative group aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#1A1D20]/10">
-            <ProjectCover project={project} />
-            {editMode && (
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenImageEditor({
-                    type: 'project',
-                    id: project.id,
-                    label: `${project.title} cover image`,
-                    currentSrc: project.image,
-                  })
-                }
-                className="absolute bottom-4 right-4 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#1A1D20]/90 text-[#F9F7F2] text-xs font-medium shadow-lg hover:bg-[#1A1D20] transition"
-              >
-                <ImageIcon className="w-3.5 h-3.5" />
-                Replace Image
-              </button>
-            )}
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#1A1D20]/10">
+            <ProjectCover project={project} lazy={false} />
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 py-4 border-y border-[#1A1D20]/10">
@@ -852,26 +643,11 @@ function CaseStudyModal({ project, onClose, editMode, onOpenImageEditor }) {
   );
 }
 
-// ============================================================================
-// MAIN APP COMPONENT
-// ============================================================================
 export default function App() {
-  const [data, setData] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : INITIAL_DATA;
-    } catch {
-      return INITIAL_DATA;
-    }
-  });
-
-  const [editMode, setEditMode] = useState(false);
+  const data = PORTFOLIO_DATA;
   const [activeProjectId, setActiveProjectId] = useState(null);
-  const [imageTarget, setImageTarget] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [toast, setToast] = useState('');
 
-  // Load Google Fonts: Plus Jakarta Sans + Noto Sans Ethiopic
   useEffect(() => {
     const fontId = 'ethiopian-portfolio-fonts';
     if (!document.getElementById(fontId)) {
@@ -884,93 +660,14 @@ export default function App() {
     }
   }, []);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    } catch {
-      // Ignore quota errors on large base64 uploads
-    }
-  }, [data]);
-
-  const showToast = (msg) => {
-    setToast(msg);
-    setTimeout(() => setToast(''), 2600);
-  };
-
-  const updateProfile = (field, value) => {
-    setData((prev) => ({
-      ...prev,
-      profile: {
-        ...prev.profile,
-        [field]: value,
-      },
-    }));
-  };
-
-  const updateProject = (id, field, value) => {
-    setData((prev) => ({
-      ...prev,
-      projects: prev.projects.map((p) =>
-        p.id === id ? { ...p, [field]: value } : p
-      ),
-    }));
-  };
-
-  const updateCertificate = (id, field, value) => {
-    setData((prev) => ({
-      ...prev,
-      certificates: prev.certificates.map((c) =>
-        c.id === id ? { ...c, [field]: value } : c
-      ),
-    }));
-  };
-
-  const handleSaveImage = (newSrc) => {
-    if (!imageTarget) return;
-    if (imageTarget.type === 'avatar') {
-      updateProfile('avatar', newSrc);
-      showToast('Portrait updated');
-    } else if (imageTarget.type === 'project') {
-      updateProject(imageTarget.id, 'image', newSrc);
-      showToast('Project image updated');
-    } else if (imageTarget.type === 'certificate') {
-      updateCertificate(imageTarget.id, 'image', newSrc);
-      showToast('Certificate image updated');
-    }
-  };
-
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(data.profile.email);
       setCopiedEmail(true);
-      showToast('Email copied to clipboard');
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
-      showToast('Copy failed — please copy manually');
+      // Clipboard unavailable
     }
-  };
-
-  const handleExportConfig = () => {
-    const blob = new Blob([JSON.stringify(data, null, 2)], {
-      type: 'application/json',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'portfolio-config.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('Exported portfolio-config.json');
-  };
-
-  const handleResetDefaults = () => {
-    setData(INITIAL_DATA);
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-    showToast('Reset to default portfolio');
   };
 
   const activeProject = data.projects.find((p) => p.id === activeProjectId);
@@ -983,17 +680,6 @@ export default function App() {
           "'Plus Jakarta Sans', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, sans-serif",
       }}
     >
-      {/* Toast Notification */}
-      {toast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#1A1D20] text-[#F9F7F2] text-xs font-medium shadow-lg flex items-center gap-2 border border-[#D99B26]/40">
-          <Check className="w-3.5 h-3.5 text-[#D99B26]" />
-          {toast}
-        </div>
-      )}
-
-      {/* ================================================================ */}
-      {/* STICKY TOP NAVIGATION BAR WITH THIN TIBEB RIBBON                 */}
-      {/* ================================================================ */}
       <header className="sticky top-0 z-40 bg-[#F9F7F2]/92 backdrop-blur-md border-b border-[#1A1D20]/10">
         <TibebBorder height={4} />
         <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
@@ -1018,78 +704,16 @@ export default function App() {
               <a
                 key={item.href}
                 href={item.href}
-                className="hidden md:inline-block px-3 py-1.5 text-sm text-[#1A1D20]/70 hover:text-[#1E5631] font-medium transition"
+                className="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm text-[#1A1D20]/70 hover:text-[#1E5631] font-medium transition"
               >
                 {item.label}
               </a>
             ))}
-
-            <div className="hidden md:block h-4 w-px bg-[#1A1D20]/15 mx-1" />
-
-            <button
-              type="button"
-              onClick={() => setEditMode((prev) => !prev)}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
-                editMode
-                  ? 'bg-[#D99B26] text-[#1A1D20] border-[#D99B26] shadow-sm'
-                  : 'bg-white text-[#1A1D20] border-[#1A1D20]/20 hover:border-[#D99B26]'
-              }`}
-            >
-              {editMode ? (
-                <>
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>Done Editing</span>
-                </>
-              ) : (
-                <>
-                  <Edit3 className="w-3.5 h-3.5" />
-                  <span>Edit Mode</span>
-                </>
-              )}
-            </button>
           </nav>
         </div>
-
-        {/* Edit Mode Toolbar */}
-        {editMode && (
-          <div className="bg-white border-b border-[#D99B26]/40">
-            <div className="max-w-5xl mx-auto px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs text-[#1A1D20]/75">
-                <Sparkles className="w-3.5 h-3.5 text-[#D99B26]" />
-                <span>
-                  <strong className="text-[#1A1D20]">Edit Mode:</strong> Click
-                  text to edit inline, paste your real links below, or click{' '}
-                  <strong className="text-[#1A1D20]">Replace Image</strong> on
-                  any card.
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleExportConfig}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1E5631] hover:bg-[#164225] text-[#F9F7F2] transition"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  Export JSON
-                </button>
-                <button
-                  type="button"
-                  onClick={handleResetDefaults}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-[#1A1D20]/70 hover:text-[#B83A2D] hover:bg-[#B83A2D]/10 transition"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  Reset
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
       </header>
 
       <main id="top" className="max-w-5xl mx-auto px-5 sm:px-8">
-        {/* ================================================================ */}
-        {/* HERO SECTION WITH FAINT TIBEB WATERMARK & AMHARIC GREETING       */}
-        {/* ================================================================ */}
         <section className="relative pt-16 pb-16 sm:pt-24 sm:pb-20 overflow-hidden">
           <div
             className="pointer-events-none absolute inset-x-0 top-6 flex flex-col gap-16 opacity-[0.045]"
@@ -1107,11 +731,7 @@ export default function App() {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1E5631] opacity-60" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1E5631]" />
                   </span>
-                  <EditableText
-                    value={data.profile.availability}
-                    onChange={(val) => updateProfile('availability', val)}
-                    editMode={editMode}
-                  />
+                  <span>{data.profile.availability}</span>
                 </div>
                 <span className="text-xs font-semibold tracking-wide text-[#D99B26]">
                   {data.profile.greeting}
@@ -1119,21 +739,11 @@ export default function App() {
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.12] text-[#1A1D20]">
-                <EditableText
-                  value={data.profile.headline}
-                  onChange={(val) => updateProfile('headline', val)}
-                  editMode={editMode}
-                  multiline
-                />
+                {data.profile.headline}
               </h1>
 
               <p className="text-base sm:text-lg text-[#1A1D20]/70 leading-relaxed max-w-2xl">
-                <EditableText
-                  value={data.profile.subheadline}
-                  onChange={(val) => updateProfile('subheadline', val)}
-                  editMode={editMode}
-                  multiline
-                />
+                {data.profile.subheadline}
               </p>
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-sm text-[#1A1D20]/75 pt-1">
@@ -1166,79 +776,30 @@ export default function App() {
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
                 <a
-                  href={data.profile.linkedinUrl || '#linkedin'}
+                  href={data.profile.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-[#1A1D20]/15 hover:border-[#D99B26] text-[#1A1D20] text-sm font-medium transition"
                 >
                   LinkedIn
                   <ExternalLink className="w-3.5 h-3.5 text-[#1E5631]" />
                 </a>
                 <a
-                  href={data.profile.githubUrl || '#github'}
+                  href={data.profile.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-[#1A1D20]/15 hover:border-[#D99B26] text-[#1A1D20] text-sm font-medium transition"
                 >
                   GitHub
                   <ExternalLink className="w-3.5 h-3.5 text-[#1E5631]" />
                 </a>
               </div>
-
-              {/* Editable Link Inputs in Edit Mode */}
-              {editMode && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 max-w-xl">
-                  <label className="text-xs font-medium text-[#1A1D20]/70 space-y-1">
-                    <span>LinkedIn URL</span>
-                    <input
-                      type="text"
-                      value={data.profile.linkedinUrl}
-                      onChange={(e) =>
-                        updateProfile('linkedinUrl', e.target.value)
-                      }
-                      placeholder="https://www.linkedin.com/in/..."
-                      className="w-full rounded-lg border border-dashed border-[#D99B26] bg-white px-3 py-1.5 text-xs text-[#1A1D20] focus:outline-none focus:border-[#1E5631]"
-                    />
-                  </label>
-                  <label className="text-xs font-medium text-[#1A1D20]/70 space-y-1">
-                    <span>GitHub URL</span>
-                    <input
-                      type="text"
-                      value={data.profile.githubUrl}
-                      onChange={(e) =>
-                        updateProfile('githubUrl', e.target.value)
-                      }
-                      placeholder="https://github.com/..."
-                      className="w-full rounded-lg border border-dashed border-[#D99B26] bg-white px-3 py-1.5 text-xs text-[#1A1D20] focus:outline-none focus:border-[#1E5631]"
-                    />
-                  </label>
-                </div>
-              )}
             </div>
 
-            {/* Editorial Portrait Photo Slot with Tibeb Corner Accent */}
             <div className="md:col-span-4 flex flex-col items-start md:items-end">
               <div className="relative p-2 rounded-2xl bg-white border border-[#1A1D20]/10 shadow-sm">
                 <div className="relative aspect-[4/5] w-[240px] sm:w-[255px] rounded-xl overflow-hidden bg-[#1A1D20]">
                   <PortraitFrame src={data.profile.avatar} name={data.profile.name} />
-
-                  {editMode && (
-                    <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center p-4 text-center">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setImageTarget({
-                            type: 'avatar',
-                            label: 'Upload your color portrait photo',
-                            currentSrc: data.profile.avatar,
-                          })
-                        }
-                        className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-[#1A1D20] text-xs font-semibold shadow-lg hover:bg-[#F9F7F2] transition"
-                      >
-                        <ImageIcon className="w-3.5 h-3.5" />
-                        Replace Image
-                      </button>
-                      <p className="text-[11px] text-white/90 mt-2">
-                        Upload your color portrait
-                      </p>
-                    </div>
-                  )}
                 </div>
                 <div className="mt-2">
                   <TibebBorder height={5} className="rounded-b-md" />
@@ -1250,9 +811,6 @@ export default function App() {
 
         <TibebBorder height={4} opacity={0.85} />
 
-        {/* ================================================================ */}
-        {/* SELECTED PROJECTS (2-COLUMN GRID)                                */}
-        {/* ================================================================ */}
         <section id="work" className="py-20">
           <BilingualHeading
             amharic="የተመረጡ ፕሮጀክቶች"
@@ -1266,65 +824,36 @@ export default function App() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-            {data.projects.map((project) => (
+            {data.projects.map((project, index) => (
               <article
                 key={project.id}
-                className={`group flex flex-col rounded-2xl bg-white border border-[#1A1D20]/10 hover:border-[#D99B26] p-3.5 transition-all duration-300 shadow-[0_1px_3px_rgba(26,29,32,0.03)] hover:shadow-md ${
-                  !editMode ? 'cursor-pointer' : ''
-                } ${project.featured ? 'md:col-span-2' : ''}`}
-                onClick={() => {
-                  if (!editMode) setActiveProjectId(project.id);
-                }}
+                className={`group flex flex-col rounded-2xl bg-white border border-[#1A1D20]/10 hover:border-[#D99B26] p-3.5 transition-all duration-300 shadow-[0_1px_3px_rgba(26,29,32,0.03)] hover:shadow-md cursor-pointer ${
+                  project.featured ? 'md:col-span-2' : ''
+                }`}
+                onClick={() => setActiveProjectId(project.id)}
               >
                 <div
                   className={`relative w-full overflow-hidden rounded-xl border border-[#1A1D20]/10 mb-4 ${
                     project.featured ? 'aspect-[16/8]' : 'aspect-[4/3]'
                   }`}
                 >
-                  <ProjectCover project={project} />
+                  <ProjectCover project={project} lazy={index > 1} />
 
-                  {project.featured && !editMode && (
+                  {project.featured && (
                     <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#B83A2D] text-[#F9F7F2] text-[11px] font-semibold shadow-sm">
                       Featured Project
                     </span>
                   )}
 
-                  {!editMode && (
-                    <div className="absolute top-4 right-4 h-9 w-9 rounded-full bg-[#F9F7F2]/95 border border-[#D99B26]/50 flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 shadow-xs">
-                      <ArrowUpRight className="w-4 h-4 text-[#1A1D20]" />
-                    </div>
-                  )}
-
-                  {editMode && (
-                    <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setImageTarget({
-                            type: 'project',
-                            id: project.id,
-                            label: `${project.title} screenshot`,
-                            currentSrc: project.image,
-                          });
-                        }}
-                        className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#1A1D20] text-xs font-semibold shadow-lg hover:bg-[#F9F7F2] transition"
-                      >
-                        <ImageIcon className="w-4 h-4" />
-                        Replace Image
-                      </button>
-                    </div>
-                  )}
+                  <div className="absolute top-4 right-4 h-9 w-9 rounded-full bg-[#F9F7F2]/95 border border-[#D99B26]/50 flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 shadow-xs">
+                    <ArrowUpRight className="w-4 h-4 text-[#1A1D20]" />
+                  </div>
                 </div>
 
                 <div className="px-1.5 pb-1.5 flex flex-col flex-1">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="text-lg font-semibold tracking-tight text-[#1A1D20] group-hover:text-[#1E5631] transition flex-1">
-                      <EditableText
-                        value={project.title}
-                        onChange={(val) => updateProject(project.id, 'title', val)}
-                        editMode={editMode}
-                      />
+                      {project.title}
                     </h3>
                     <span className="text-xs font-semibold text-[#D99B26] whitespace-nowrap">
                       {project.year}
@@ -1332,12 +861,7 @@ export default function App() {
                   </div>
 
                   <p className="text-sm text-[#1A1D20]/70 leading-relaxed mt-1.5">
-                    <EditableText
-                      value={project.description}
-                      onChange={(val) => updateProject(project.id, 'description', val)}
-                      editMode={editMode}
-                      multiline
-                    />
+                    {project.description}
                   </p>
 
                   <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-[#1A1D20]/8">
@@ -1358,9 +882,6 @@ export default function App() {
 
         <TibebBorder height={4} opacity={0.85} />
 
-        {/* ================================================================ */}
-        {/* WORK EXPERIENCE SECTION                                          */}
-        {/* ================================================================ */}
         <section id="experience" className="py-20">
           <BilingualHeading
             amharic="የሥራ ልምድ"
@@ -1409,9 +930,6 @@ export default function App() {
 
         <TibebBorder height={4} opacity={0.85} />
 
-        {/* ================================================================ */}
-        {/* CREDENTIALS & CERTIFICATIONS (3-COLUMN GRID)                     */}
-        {/* ================================================================ */}
         <section id="credentials" className="py-20">
           <BilingualHeading
             amharic="የምስክር ወረቀቶች"
@@ -1426,74 +944,13 @@ export default function App() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {data.certificates.map((cert) => (
-              <div
-                key={cert.id}
-                className="group rounded-2xl bg-white border border-[#1A1D20]/10 hover:border-[#D99B26] overflow-hidden flex flex-col transition shadow-[0_1px_3px_rgba(26,29,32,0.03)]"
-              >
-                <div className="relative aspect-[16/10] w-full bg-[#F9F7F2] border-b border-[#1A1D20]/10 flex items-center justify-center overflow-hidden">
-                  {cert.image ? (
-                    <img
-                      src={cert.image}
-                      alt={cert.title}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex flex-col items-center gap-2 text-[#1A1D20]/35">
-                      <Award className="w-8 h-8 stroke-[1.5] text-[#D99B26]" />
-                      <span className="text-[11px] font-medium">Certificate Preview</span>
-                    </div>
-                  )}
-
-                  {editMode && (
-                    <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setImageTarget({
-                            type: 'certificate',
-                            id: cert.id,
-                            label: `${cert.title} certificate`,
-                            currentSrc: cert.image,
-                          })
-                        }
-                        className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-[#1A1D20] text-xs font-semibold shadow-lg hover:bg-[#F9F7F2] transition"
-                      >
-                        <ImageIcon className="w-3.5 h-3.5" />
-                        Replace Image
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                <div className="p-5 flex flex-col flex-1 justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E5631] bg-[#1E5631]/10 border border-[#1E5631]/20 px-2.5 py-0.5 rounded-full">
-                      <ShieldCheck className="w-3 h-3" />
-                      Verified
-                    </div>
-                    <h3 className="text-sm font-semibold text-[#1A1D20] leading-snug">
-                      {cert.title}
-                    </h3>
-                    <p className="text-xs text-[#1A1D20]/65">{cert.issuer}</p>
-                  </div>
-
-                  <div className="pt-3 border-t border-[#1A1D20]/8 flex flex-col gap-0.5 text-[11px] text-[#1A1D20]/60">
-                    <span className="font-semibold text-[#1A1D20]">{cert.date}</span>
-                    <span className="truncate" title={cert.credentialId}>
-                      {cert.credentialId}
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <CertificateCard key={cert.id} cert={cert} />
             ))}
           </div>
         </section>
 
         <TibebBorder height={4} opacity={0.85} />
 
-        {/* ================================================================ */}
-        {/* EDUCATION, ABOUT & SKILLS SECTION                                */}
-        {/* ================================================================ */}
         <section id="about" className="py-20">
           <BilingualHeading
             amharic="ትምህርት እና ክህሎቶች"
@@ -1504,12 +961,7 @@ export default function App() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-6 space-y-6">
               <p className="text-sm sm:text-[15px] text-[#1A1D20]/75 leading-relaxed">
-                <EditableText
-                  value={data.profile.bio}
-                  onChange={(val) => updateProfile('bio', val)}
-                  editMode={editMode}
-                  multiline
-                />
+                {data.profile.bio}
               </p>
 
               <div className="rounded-2xl bg-white border border-[#1A1D20]/10 p-6 space-y-4">
@@ -1581,9 +1033,6 @@ export default function App() {
         </section>
       </main>
 
-      {/* ================================================================ */}
-      {/* DARK CHARCOAL FOOTER WITH TIBEB TOP BORDER                       */}
-      {/* ================================================================ */}
       <footer id="contact" className="bg-[#1A1D20] text-[#F9F7F2] mt-8">
         <TibebBorder height={6} />
         <div className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
@@ -1639,13 +1088,17 @@ export default function App() {
             </p>
             <div className="flex items-center gap-6">
               <a
-                href={data.profile.linkedinUrl || '#linkedin'}
+                href={data.profile.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="hover:text-[#D99B26] transition"
               >
                 LinkedIn
               </a>
               <a
-                href={data.profile.githubUrl || '#github'}
+                href={data.profile.githubUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="hover:text-[#D99B26] transition"
               >
                 GitHub
@@ -1661,19 +1114,9 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Case Study Modal */}
       <CaseStudyModal
         project={activeProject}
         onClose={() => setActiveProjectId(null)}
-        editMode={editMode}
-        onOpenImageEditor={(target) => setImageTarget(target)}
-      />
-
-      {/* Image Replacement Modal */}
-      <ImageReplaceModal
-        target={imageTarget}
-        onClose={() => setImageTarget(null)}
-        onSave={handleSaveImage}
       />
     </div>
   );
