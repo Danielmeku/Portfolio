@@ -34,7 +34,7 @@ const PORTFOLIO_DATA = {
     location: 'Addis Ababa, Ethiopia',
     linkedinUrl: 'https://www.linkedin.com/in/daniel-mekuriaw-103714314/',
     githubUrl: 'https://github.com/Danielmeku',
-    avatar: './images/daniel-portrait.jpg',
+    avatar: './images/daniel-portrait.webp',
     bio: 'I am a Statistics undergraduate at Addis Ababa University (expected mid-2027) focused on turning messy real-world datasets into clear, actionable insights. Across two data internships and eight end-to-end projects, I have worked with SQL, Python, R, Power BI, and Excel on datasets spanning 100K+ records—covering revenue drivers, customer segmentation, statistical modeling, and interactive dashboards. Remote-ready: I work in GitHub, document projects clearly in READMEs, and communicate findings in writing.',
     education: {
       school: 'Addis Ababa University',
@@ -103,7 +103,7 @@ const PORTFOLIO_DATA = {
       ],
       description:
         'Real-time intelligence pipeline scraping public Telegram job posts from the past 7 days into Google Sheets, powering a filterable Streamlit dashboard with KPI cards, Top 10 Common Job Titles, and Workplace Flexibility breakdown (86.6% On-site, 7.14% Hybrid, 6.29% Remote).',
-      image: './images/ethiopian-job-market.jpg',
+      image: './images/ethiopian-job-market.webp',
       accent: 'from-[#1A1D20] via-[#1E5631]/90 to-[#1A1D20]',
       role: 'Data Analyst & Pipeline Developer',
       timeline: 'End-to-End Personal Project',
@@ -125,7 +125,7 @@ const PORTFOLIO_DATA = {
       metrics: ['Hypothesis Testing', 'Regression Diagnostics', 'Automated PDF'],
       description:
         'Interactive statistical workspace for data cleaning, IQR outlier flags, hypothesis testing (Welch t-test, ANOVA, chi-square, Mann-Whitney, Fisher exact), regression diagnostics (VIF, Box-Cox, WLS), PCA/K-means, and automated PDF reports backed by automated tests.',
-      image: './images/autostat-analyzer.jpg',
+      image: './images/autostat-analyzer.webp',
       accent: 'from-[#1A1D20] via-[#262B30] to-[#1E5631]',
       role: 'Creator & Statistics Developer',
       timeline: 'End-to-End Project',
@@ -147,7 +147,7 @@ const PORTFOLIO_DATA = {
       metrics: ['630 respondents', '29.87 avg age', '4.27/10 salary satisfaction'],
       description:
         'Dashboard of 630 respondents (avg age 29.87). Data Scientists earn the highest average salary, Python is the favorite language (400+ votes), and salary satisfaction (4.27/10) trails work-life balance (5.74/10).',
-      image: './images/powerbi-survey.jpg',
+      image: './images/powerbi-survey.webp',
       accent: 'from-[#1E5631] via-[#1A1D20] to-[#23272B]',
       role: 'BI Analyst',
       timeline: 'Portfolio Project',
@@ -169,7 +169,7 @@ const PORTFOLIO_DATA = {
       metrics: ['VIP / Regular / New', 'YoY Benchmarks', 'Running Totals'],
       description:
         'Tracked yearly/monthly sales trends, product performance vs prior year and average, and segmented customers into VIP, Regular, and New by lifespan and spend.',
-      image: './images/sql-analysis.jpg',
+      image: './images/sql-analysis.webp',
       accent: 'from-[#1A1D20] via-[#1F3A2A] to-[#1A1D20]',
       role: 'SQL Data Analyst',
       timeline: 'Portfolio Project',
@@ -191,7 +191,7 @@ const PORTFOLIO_DATA = {
       metrics: ['$3.27M income', '8,260 units sold', '48.1% bike conversion'],
       description:
         'Two Excel dashboards: (a) 1,800 purchase records ($3,266,656.80 income, 8,260 units sold, Tablet top product at 15.93%, May peak month) and (b) 1,000 bike customers (48.1% conversion, middle-aged ~55% vs 31–36%).',
-      image: './images/excel-dashboard.jpg',
+      image: './images/excel-dashboard.webp',
       accent: 'from-[#1E5631] via-[#1A2920] to-[#1A1D20]',
       role: 'Data Analyst Intern & Project',
       timeline: 'Coding Samurai & Portfolio',
@@ -213,7 +213,7 @@ const PORTFOLIO_DATA = {
       metrics: ['4,000 properties', '16 variables', 'Skewness ~19.6'],
       description:
         "Modeled 4,000 properties (16 variables) with extreme skewness (~19.6), applying Box-Cox transformation, Cook's distance, Breusch-Pagan, White, Shapiro-Wilk, VIF checks, and weighted least squares.",
-      image: './images/r-residuals.jpg',
+      image: './images/r-residuals.webp',
       accent: 'from-[#3D2B1F] via-[#1A1D20] to-[#5E3A1C]',
       role: 'Statistical Modeler',
       timeline: 'Portfolio Project',
@@ -235,7 +235,7 @@ const PORTFOLIO_DATA = {
       metrics: ['200 ad records', 'Channel-impact rank', 'CSV batch predict'],
       description:
         'Linear regression model and interactive Streamlit app on 200 ad-budget records (TV, radio, newspaper) with predicted sales, budget allocation chart, channel-impact ranking, and CSV batch predictions.',
-      image: './images/ad-sales-prediction.jpg',
+      image: './images/ad-sales-prediction.webp',
       accent: 'from-[#4A1C17] via-[#1A1D20] to-[#262A2E]',
       role: 'Data Science Intern',
       timeline: 'Coding Samurai (Oct–Nov 2025)',
@@ -257,7 +257,7 @@ const PORTFOLIO_DATA = {
       metrics: ['99,343 matched rows', 'Drama: 44,434', 'Film-Noir: 3.96★'],
       description:
         'Merged 100,004 ratings with 27,278 movies (99,343 matched rows). Drama led volume (44,434 ratings) while Film-Noir led average rating (3.96 vs Horror 3.32).',
-      image: './images/movie-genres.jpg',
+      image: './images/movie-genres.webp',
       accent: 'from-[#1A1D20] via-[#2B261E] to-[#1E5631]',
       role: 'Data Science Intern',
       timeline: 'DevTech (Nov 2025)',
@@ -299,7 +299,7 @@ const PORTFOLIO_DATA = {
       issuer: 'Simplilearn SkillUP',
       date: 'Feb 27, 2026',
       credentialId: 'Code: 9897851',
-      image: './images/cert-simplilearn-data-analytics.jpg',
+      image: './images/cert-simplilearn-data-analytics.webp',
     },
     {
       id: 'infnova',
@@ -307,7 +307,7 @@ const PORTFOLIO_DATA = {
       issuer: 'INFNOVA Technologies & Orange Digital Center Liberia',
       date: 'Mar 16–18, 2026',
       credentialId: 'Certificate of Completion',
-      image: './images/cert-infnova-python-analytics.jpg',
+      image: './images/cert-infnova-python-analytics.webp',
     },
     {
       id: 'cert-coding-samurai',
@@ -315,7 +315,7 @@ const PORTFOLIO_DATA = {
       issuer: 'Coding Samurai (MSME)',
       date: 'Nov 15, 2025',
       credentialId: 'CID: CSIP8664',
-      image: './images/cert-coding-samurai-internship.jpg',
+      image: './images/cert-coding-samurai-internship.webp',
     },
     {
       id: 'cert-devtech',
@@ -323,7 +323,7 @@ const PORTFOLIO_DATA = {
       issuer: 'DevTech',
       date: 'Nov 8, 2025',
       credentialId: 'QR Verified',
-      image: './images/cert-devtech-internship.jpg',
+      image: './images/cert-devtech-internship.webp',
     },
     {
       id: 'hackerrank',
@@ -331,7 +331,7 @@ const PORTFOLIO_DATA = {
       issuer: 'HackerRank',
       date: 'Mar 27, 2025',
       credentialId: 'ID: A829C84D50E7',
-      image: './images/cert-hackerrank-problem-solving.jpg',
+      image: './images/cert-hackerrank-problem-solving.webp',
     },
     {
       id: 'udacity',
@@ -339,7 +339,7 @@ const PORTFOLIO_DATA = {
       issuer: 'Udacity',
       date: 'Oct 29, 2024',
       credentialId: 'ID: 65a91e72-76cb-11ef-919e-87624a991ed3',
-      image: './images/cert-udacity-data-analysis.jpg',
+      image: './images/cert-udacity-data-analysis.webp',
     },
   ],
 };
