@@ -113,7 +113,7 @@ const INITIAL_DATA = {
       ],
       description:
         'Real-time intelligence pipeline scraping public Telegram job posts from the past 7 days into Google Sheets, powering a filterable Streamlit dashboard with KPI cards, Top 10 Common Job Titles, and Workplace Flexibility breakdown (86.6% On-site, 7.14% Hybrid, 6.29% Remote).',
-      image: './images/ethiopian-job-market.png',
+      image: './images/ethiopian-job-market.jpg',
       accent: 'from-[#1A1D20] via-[#1E5631]/90 to-[#1A1D20]',
       role: 'Data Analyst & Pipeline Developer',
       timeline: 'End-to-End Personal Project',
@@ -135,7 +135,7 @@ const INITIAL_DATA = {
       metrics: ['Hypothesis Testing', 'Regression Diagnostics', 'Automated PDF'],
       description:
         'Interactive statistical workspace for data cleaning, IQR outlier flags, hypothesis testing (Welch t-test, ANOVA, chi-square, Mann-Whitney, Fisher exact), regression diagnostics (VIF, Box-Cox, WLS), PCA/K-means, and automated PDF reports backed by automated tests.',
-      image: './images/autostat-analyzer.png',
+      image: './images/autostat-analyzer.jpg',
       accent: 'from-[#1A1D20] via-[#262B30] to-[#1E5631]',
       role: 'Creator & Statistics Developer',
       timeline: 'End-to-End Project',
@@ -179,7 +179,7 @@ const INITIAL_DATA = {
       metrics: ['VIP / Regular / New', 'YoY Benchmarks', 'Running Totals'],
       description:
         'Tracked yearly/monthly sales trends, product performance vs prior year and average, and segmented customers into VIP, Regular, and New by lifespan and spend.',
-      image: './images/sql-analysis.png',
+      image: './images/sql-analysis.jpg',
       accent: 'from-[#1A1D20] via-[#1F3A2A] to-[#1A1D20]',
       role: 'SQL Data Analyst',
       timeline: 'Portfolio Project',
@@ -201,7 +201,7 @@ const INITIAL_DATA = {
       metrics: ['$3.27M income', '8,260 units sold', '48.1% bike conversion'],
       description:
         'Two Excel dashboards: (a) 1,800 purchase records ($3,266,656.80 income, 8,260 units sold, Tablet top product at 15.93%, May peak month) and (b) 1,000 bike customers (48.1% conversion, middle-aged ~55% vs 31–36%).',
-      image: './images/excel-dashboard.png',
+      image: './images/excel-dashboard.jpg',
       accent: 'from-[#1E5631] via-[#1A2920] to-[#1A1D20]',
       role: 'Data Analyst Intern & Project',
       timeline: 'Coding Samurai & Portfolio',
@@ -267,7 +267,7 @@ const INITIAL_DATA = {
       metrics: ['99,343 matched rows', 'Drama: 44,434', 'Film-Noir: 3.96★'],
       description:
         'Merged 100,004 ratings with 27,278 movies (99,343 matched rows). Drama led volume (44,434 ratings) while Film-Noir led average rating (3.96 vs Horror 3.32).',
-      image: './images/movie-genres.png',
+      image: './images/movie-genres.jpg',
       accent: 'from-[#1A1D20] via-[#2B261E] to-[#1E5631]',
       role: 'Data Science Intern',
       timeline: 'DevTech (Nov 2025)',
@@ -309,7 +309,7 @@ const INITIAL_DATA = {
       issuer: 'Simplilearn SkillUP',
       date: 'Feb 27, 2026',
       credentialId: 'Code: 9897851',
-      image: './images/cert-simplilearn-data-analytics.png',
+      image: './images/cert-simplilearn-data-analytics.jpg',
     },
     {
       id: 'infnova',
@@ -317,7 +317,7 @@ const INITIAL_DATA = {
       issuer: 'INFNOVA Technologies & Orange Digital Center Liberia',
       date: 'Mar 16–18, 2026',
       credentialId: 'Certificate of Completion',
-      image: './images/cert-infnova-python-analytics.png',
+      image: './images/cert-infnova-python-analytics.jpg',
     },
     {
       id: 'cert-coding-samurai',
@@ -325,7 +325,7 @@ const INITIAL_DATA = {
       issuer: 'Coding Samurai (MSME)',
       date: 'Nov 15, 2025',
       credentialId: 'CID: CSIP8664',
-      image: './images/cert-coding-samurai-internship.png',
+      image: './images/cert-coding-samurai-internship.jpg',
     },
     {
       id: 'cert-devtech',
@@ -333,7 +333,7 @@ const INITIAL_DATA = {
       issuer: 'DevTech',
       date: 'Nov 8, 2025',
       credentialId: 'QR Verified',
-      image: './images/cert-devtech-internship.png',
+      image: './images/cert-devtech-internship.jpg',
     },
     {
       id: 'hackerrank',
@@ -341,7 +341,7 @@ const INITIAL_DATA = {
       issuer: 'HackerRank',
       date: 'Mar 27, 2025',
       credentialId: 'ID: A829C84D50E7',
-      image: './images/cert-hackerrank-problem-solving.png',
+      image: './images/cert-hackerrank-problem-solving.jpg',
     },
     {
       id: 'udacity',
@@ -349,7 +349,7 @@ const INITIAL_DATA = {
       issuer: 'Udacity',
       date: 'Oct 29, 2024',
       credentialId: 'ID: 65a91e72-76cb-11ef-919e-87624a991ed3',
-      image: './images/cert-udacity-data-analysis.png',
+      image: './images/cert-udacity-data-analysis.jpg',
     },
   ],
 };
