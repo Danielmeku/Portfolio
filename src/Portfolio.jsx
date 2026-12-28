@@ -25,7 +25,7 @@ const PORTFOLIO_DATA = {
     brand: 'Daniel Mekuriaw',
     name: 'Daniel Mekuriaw',
     greeting: 'ሰላም / Selam — Welcome',
-    availability: 'Open to Remote Data Analyst Internships',
+    availability: 'Open to Data Analysis Jobs',
     headline: 'Daniel Mekuriaw — Data Analyst & Statistics Student',
     subheadline:
       'Statistics undergraduate at Addis Ababa University with 2 data internships and 8 end-to-end projects across SQL, Python, R, Power BI, and Excel. Turning 100K+ records into clear, decision-ready insights.',
